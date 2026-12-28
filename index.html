@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>设备换绑管理 · IOT管理平台</title><style>
+:root{--blue:#328ee9;--blue-deep:#277fd6;--bg:#f4f7fa;--line:#e7edf4;--text:#263547;--muted:#8896a8}*{box-sizing:border-box}body{margin:0;min-width:1180px;background:var(--bg);color:var(--text);font:14px/1.45 "Microsoft YaHei","PingFang SC",Arial,sans-serif}.topbar{height:58px;padding:0 34px;display:flex;align-items:center;justify-content:space-between;background:#fff;box-shadow:0 2px 12px #1f37521a;position:relative;z-index:5}.brand{display:flex;align-items:center;gap:17px;font-size:17px;font-weight:700;color:#303a49}.brand-dots{display:flex;gap:5px}.brand-dots i{width:7px;height:7px;border-radius:50%;display:block}.brand-dots i:nth-child(1){background:#41a4ef}.brand-dots i:nth-child(2){background:#38c6ac}.brand-dots i:nth-child(3){background:#ffba32}.profile{display:flex;align-items:center;gap:27px;color:#344152;font-weight:600}.avatar{width:36px;height:36px;border-radius:50%;background:#eef3f7;color:#9baab8;display:grid;place-items:center;font-size:21px;margin-right:-17px}.site{color:var(--blue)}.logout{color:#697887}.logout:before{content:'⏻';font-size:21px;vertical-align:-2px;margin-right:7px;color:#748291}.shell{display:flex;min-height:calc(100vh - 58px)}.sidebar{width:275px;background:#fff;box-shadow:3px 0 13px #1e3b5e0f;padding-top:25px;flex:none}.menu-title,.menu-group{height:56px;display:flex;align-items:center;gap:17px;padding:0 29px;color:#303c4c;font-size:16px;font-weight:700}.menu-icon{width:20px;color:#9aa7b7;font-size:20px;text-align:center}.arrow{margin-left:auto;color:#b7c2cf;font-size:16px}.menu-group.active{color:#fff;background:linear-gradient(90deg,#318ee8,#77baf0);box-shadow:0 4px 10px #2f8ee82b}.menu-group.active .menu-icon,.menu-group.active .arrow{color:#fff}.subnav{padding:7px 0 11px}.subnav a{height:57px;padding-left:75px;display:flex;align-items:center;color:#354456;font-weight:600;text-decoration:none}.subnav a.selected{color:#2d90ee;background:linear-gradient(90deg,#f8fbff,#eaf5ff);position:relative}.subnav a.selected:before{content:'';position:absolute;left:0;width:4px;height:29px;background:#378fe9;border-radius:0 3px 3px 0}.menu-separator{height:14px}main{flex:1;padding:27px 34px 38px;overflow:hidden}.crumb{color:#8794a4;font-size:13px;margin:1px 0 18px}.crumb b{color:#455568;font-weight:500;padding:0 8px}.page-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.page-heading h1{font-size:20px;margin:0;font-weight:600;color:#253547}.page-heading p{margin:3px 0 0;color:#93a0ad;font-size:13px}.card{background:#fff;border-radius:8px;box-shadow:0 2px 9px #1d3b5814}.operation-card{padding:0 32px 26px;min-height:319px}.tabs{height:61px;border-bottom:1px solid var(--line);display:flex;gap:45px;align-items:end}.tab{height:61px;padding:0 4px;display:flex;align-items:center;position:relative;color:#607084;font-size:15px;font-weight:600;cursor:pointer;background:none;border:0}.tab.active{color:var(--blue)}.tab.active:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue);border-radius:3px 3px 0 0}.panel{display:none;padding-top:25px}.panel.active{display:block}.panel-title{font-size:16px;font-weight:600;margin-bottom:19px;color:#2e3d4d}.form-grid{display:grid;grid-template-columns:115px minmax(280px,410px) 120px minmax(280px,410px);gap:18px 12px;align-items:center;max-width:1110px}.field-label{text-align:right;color:#455669}.need{color:#f06a6b;margin-right:5px}.control{height:40px;border:1px solid #dce4ed;border-radius:4px;padding:0 13px;color:#35465a;background:#fff;outline:none;transition:.18s;width:100%;font:14px "Microsoft YaHei",sans-serif}.control:focus{border-color:#6aafea;box-shadow:0 0 0 3px #348fe91a}.control::placeholder{color:#aeb9c5}.full-row{grid-column:2 / span 3;display:flex;align-items:center;gap:11px}.help{font-size:12px;color:#98a5b4}.form-actions{margin:26px 0 0 127px;display:flex;gap:13px}.btn{border:0;border-radius:4px;height:40px;padding:0 25px;font:14px "Microsoft YaHei",sans-serif;font-weight:600;cursor:pointer;transition:.18s}.btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 5px #328ee93d}.btn.primary:hover{background:var(--blue-deep)}.btn.light{color:#526477;background:#fff;border:1px solid #dbe4ed}.btn.light:hover{border-color:#8fc2ee;color:var(--blue)}.danger-tip{grid-column:2 / span 3;color:#f08080;font-size:12px;display:none}.danger-tip.show{display:block}.logs{margin-top:23px;padding:25px 32px 28px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section-head h2{font-size:18px;margin:0;font-weight:600}.filters{display:flex;gap:11px;align-items:center}.filter{height:33px;width:168px;border:1px solid #e0e6ed;border-radius:4px;padding:0 10px;color:#657488;font:13px "Microsoft YaHei"}.filter.small{width:124px}.btn.search{height:33px;padding:0 17px;font-size:13px}.table-wrap{border:1px solid #e8eef4;border-radius:6px;overflow:hidden}.table{width:100%;border-collapse:collapse;table-layout:fixed}.table thead{background:#67a9e5;color:#fff}.table th{height:47px;text-align:left;padding:0 18px;font-weight:600}.table td{height:58px;border-bottom:1px solid #edf1f5;padding:0 18px;color:#47586a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.table tr:last-child td{border-bottom:0}.table tbody tr:hover{background:#fbfdff}.tag{display:inline-flex;align-items:center;gap:7px}.tag:before{content:'';width:7px;height:7px;border-radius:50%;background:#328ee9}.tag.bind:before{background:#35bd88}.tag.phone:before{background:#f6b83c}.tag.mail:before{background:#5b9ff0}.tag.remove:before{background:#f17777}.empty{padding:36px;text-align:center;color:#a5b0bc}.toast{position:fixed;z-index:10;top:79px;left:50%;transform:translateX(-50%) translateY(-15px);background:#293846ed;color:#fff;padding:10px 18px;border-radius:4px;font-size:13px;opacity:0;pointer-events:none;transition:.24s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}@media(max-width:1400px){.sidebar{width:245px}.form-grid{grid-template-columns:100px minmax(220px,1fr) 105px minmax(220px,1fr)}.form-actions{margin-left:112px}.operation-card,.logs{padding-left:25px;padding-right:25px}}
+.remark-label{grid-column:1;align-self:start;padding-top:10px}.remark-input{grid-column:2 / span 3;height:80px;min-height:80px;padding:10px 13px;resize:vertical;line-height:1.6}
+.table td:nth-child(4),.table td:nth-child(6),.table td:nth-child(7){white-space:normal;overflow-wrap:anywhere;text-overflow:clip;padding-top:14px;padding-bottom:14px}
+
+.operation-card{min-height:0;padding-bottom:30px}
+.fields-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px}
+.field{display:flex;align-items:center;min-width:0;gap:10px}
+.field label{flex:0 0 auto;color:#455669;white-space:nowrap}
+.field>.control,.field-input{flex:1;min-width:0}
+.remark-box{position:relative}
+.remark-box .control{padding-right:68px}
+.word-count{position:absolute;right:10px;top:12px;color:#99a6b4;font-size:12px;pointer-events:none}
+.operation-tip{margin-bottom:22px;background:#edf6ff;border:1px solid #d8eaff;color:#4c83b3;border-radius:4px;padding:11px 15px;font-size:13px}
+.operation-tip span{color:var(--blue);margin-right:6px}
+.form-actions{margin:26px 0 0}
+.notice-dialog{width:440px;max-width:90vw;border:0;border-radius:8px;padding:0;color:var(--text);box-shadow:0 14px 48px #182d4833}
+.notice-dialog::backdrop{background:#14273d66}
+.dialog-head{padding:20px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.dialog-head h2{font-size:17px;margin:0;font-weight:600}
+.dialog-close{border:0;background:none;color:#91a0ae;font-size:24px;cursor:pointer;padding:0 3px}
+.dialog-message{margin:0;padding:25px 24px;line-height:1.8}
+.dialog-actions{padding:0 24px 22px;display:flex;justify-content:flex-end}
+.logs .section-head{display:block;margin-bottom:18px}
+.logs .filters{margin-top:18px;justify-content:flex-start}
+.logs .filter.small{width:180px}
+.logs .table th,.logs .table td{padding-left:14px;padding-right:14px}
+.logs .table td:nth-child(3){white-space:normal}
+.tag.p2p:before{background:#8b6fe8}
+select.control:invalid{color:#aeb9c5}
+</style></head><body>
+<header class="topbar"><div class="brand"><span class="brand-dots"><i></i><i></i><i></i></span><span>IOT管理平台</span></div><div class="profile"><span class="avatar">♟</span><span>万超</span><span>数据站点：<b class="site">中国</b></span><span class="logout">退出</span></div></header>
+<div class="shell"><aside class="sidebar"><div class="menu-title"><span class="menu-icon">▦</span>概览<span class="arrow">⌃</span></div><div class="subnav"><a href="#">概览</a></div><div class="menu-group active"><span class="menu-icon">☰</span>设备管理<span class="arrow">⌃</span></div><nav class="subnav"><a href="#">设备列表</a><a href="#">OTA升级</a><a href="#">OTA升级(多语言)</a><a href="#">设备组管理</a><a href="#">SN生成</a><a href="#">SN作废列表</a><a href="#">设备型号管理</a><a href="#">批量操作</a><a href="#">设备分配</a><a href="#">功能白名单</a><a href="#" class="selected">微信款升级APP款</a></nav><div class="menu-group"><span class="menu-icon">▤</span>定制设备管理<span class="arrow">⌄</span></div><div class="menu-separator"></div><div class="menu-group"><span class="menu-icon">▣</span>4G流量卡<span class="arrow">⌄</span></div><div class="menu-separator"></div><div class="menu-group"><span class="menu-icon">♧</span>云服务<span class="arrow">⌄</span></div></aside>
+<main>
+<section class="card operation-card"><div class="tabs" role="tablist"><button class="tab active" data-panel="bind">设备换绑</button><button class="tab" data-panel="contact">关联手机号 / 邮箱</button><button class="tab" data-panel="group">删除设备组</button><button class="tab" data-panel="p2p">P2P</button></div>
+<div class="panel active" id="bind">
+  <div class="operation-tip"><span aria-hidden="true">ⓘ</span> 换绑后，设备将归属对应APP账号</div>
+  <div class="fields-row">
+    <div class="field"><label for="bindSn"><span class="need">*</span>设备 SN：</label><input class="control" id="bindSn" placeholder="请输入设备 SN" autocomplete="off"></div>
+    <div class="field"><label for="bindAccount"><span class="need">*</span>换绑账号：</label><input class="control" id="bindAccount" placeholder="请输入 APP 账号" autocomplete="off"></div>
+    <div class="field"><label for="bindRemark">备注：</label><div class="field-input remark-box"><input class="control" id="bindRemark" data-remark maxlength="200" placeholder="请输入备注（选填）" autocomplete="off" aria-describedby="bindCount"><span class="word-count" id="bindCount">0/200</span></div></div>
+  </div>
+  <div class="form-actions"><button class="btn primary" id="bindBtn">确认换绑</button><button class="btn light clear-form">重置</button></div>
+</div>
+<div class="panel" id="contact">
+  <div class="fields-row">
+    <div class="field"><label for="contactAccount"><span class="need">*</span>输入账号：</label><input class="control" id="contactAccount" placeholder="请输入唯一账号" autocomplete="off"></div>
+    <div class="field"><label for="contactValue"><span class="need">*</span>手机号/邮箱：</label><input class="control" id="contactValue" placeholder="请输入手机号或邮箱" autocomplete="off"></div>
+    <div class="field"><label for="contactPassword">初始登录密码：</label><input class="control" id="contactPassword" type="password" autocomplete="new-password" placeholder="选填，默认不填"></div>
+    <div class="field"><label for="contactRemark">备注：</label><div class="field-input remark-box"><input class="control" id="contactRemark" data-remark maxlength="200" placeholder="请输入备注（选填）" autocomplete="off" aria-describedby="contactCount"><span class="word-count" id="contactCount">0/200</span></div></div>
+  </div>
+  <div class="form-actions"><button class="btn primary" id="contactBtn">确认关联</button><button class="btn light clear-form">重置</button></div>
+</div>
+<div class="panel" id="group">
+  <div class="fields-row">
+    <div class="field"><label for="groupSn"><span class="need">*</span>设备 SN：</label><input class="control" id="groupSn" placeholder="请输入设备 SN" autocomplete="off"></div>
+    <div class="field"><label for="groupRemark">备注：</label><div class="field-input remark-box"><input class="control" id="groupRemark" data-remark maxlength="200" placeholder="请输入备注（选填）" autocomplete="off" aria-describedby="groupCount"><span class="word-count" id="groupCount">0/200</span></div></div>
+  </div>
+  <div class="form-actions"><button class="btn primary" id="groupBtn">删除设备组</button><button class="btn light clear-form">重置</button></div>
+</div>
+<div class="panel" id="p2p">
+  <div class="fields-row">
+    <div class="field"><label for="p2pSn"><span class="need">*</span>设备 SN：</label><input class="control" id="p2pSn" placeholder="请输入设备 SN" autocomplete="off"></div>
+    <div class="field"><label for="p2pIotVideo"><span class="need">*</span>IotVideo：</label><select class="control" id="p2pIotVideo" required><option value="" selected>请选择</option><option value="0">0看家王</option><option value="1">1微信</option></select></div>
+    <div class="field"><label for="p2pRemark">备注：</label><div class="field-input remark-box"><input class="control" id="p2pRemark" data-remark maxlength="200" placeholder="请输入备注（选填）" autocomplete="off" aria-describedby="p2pCount"><span class="word-count" id="p2pCount">0/200</span></div></div>
+  </div>
+  <div class="form-actions"><button class="btn primary" id="p2pBtn">确认修改</button></div>
+</div></section>
+<section class="card logs"><div class="section-head"><h2>操作日志</h2><div class="filters"><input class="filter" id="logKeyword" placeholder="SN / 账号"><select class="filter small" id="logType"><option value="">全部类型</option><option>设备换绑</option><option>关联手机号/邮箱</option><option>删除设备组</option><option value="P2P">P2P</option></select><button class="btn primary search" id="filterLog">搜索</button></div></div><div class="table-wrap"><table class="table"><thead><tr><th style="width:4%">#</th><th style="width:13%">操作类型</th><th style="width:30%">操作内容</th><th style="width:10%">操作用户</th><th style="width:17%">SN / 账号</th><th style="width:14%">操作时间</th><th style="width:12%">备注</th></tr></thead><tbody id="logBody"></tbody></table></div></section></main></div><div class="toast" id="toast"></div>
+<dialog id="noticeDialog" class="notice-dialog" aria-labelledby="dialogTitle" aria-describedby="dialogMessage">
+  <div class="dialog-head"><h2 id="dialogTitle">提示</h2><button class="dialog-close" id="dialogClose" aria-label="关闭">×</button></div>
+  <p class="dialog-message" id="dialogMessage"></p>
+  <div class="dialog-actions"><button class="btn primary" id="dialogOk">确定</button></div>
+</dialog>
+<script>(()=>{
+const accountAliases={
+  'winky808@163.com':'imcam01000090316',
+  'demo@app.com':'imcam01000090317',
+  'other@app.com':'imcam01000090318'
+};
+// Demo alias resolution only; production APIs must return the actual unique account.
+function resolveAccount(value){return accountAliases[value.toLowerCase()]||value;}
+const deviceStore={
+  '1000230400000001':{account:'imcam01000090317',group:'国内测试组'},
+  '1000230400000002':{account:'',group:''}
+};
+const owners={'13900000000':'imcam01000090317','used@mail.com':'imcam01000090318'};
+const p2pSettings={};
+const logs=[
+  {time:'2026-09-22 10:20:36',type:'P2P',user:'管理员账号',target:'1000230400000001',content:'设备 SN1000230400000001 的 IotVideo 修改为 1微信',remark:'P2P 配置调整'},
+  {time:'2026-09-22 10:16:42',type:'删除设备组',user:'管理员账号',target:'1000230400000001',content:'已从设备组“国内测试组”删除',remark:''},
+  {time:'2026-09-22 10:12:08',type:'关联手机号/邮箱',user:'管理员账号',target:'imcam01000090316',content:'已关联13189780860',remark:''},
+  {time:'2026-09-22 10:08:31',type:'设备换绑',user:'管理员账号',target:'1000230400000001',content:'SN1000230400000001从账号imcam01000090317换绑到账号imcam01000090316',remark:''},
+  {time:'2026-09-21 16:25:17',type:'关联手机号/邮箱',user:'管理员账号',target:'imcam01000090316',content:'已关联winky808@163.com',remark:''}
+];
+const icons={'设备换绑':'bind','关联手机号/邮箱':'mail','删除设备组':'remove','P2P':'p2p'};
+const iotVideoLabels={'0':'0看家王','1':'1微信'};
+const toast=document.querySelector('#toast');
+const $=id=>document.getElementById(id);
+const dialog=$('noticeDialog');
+const initialPasswords={};
+let timer;
+function notify(message){
+  toast.textContent=message;
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer=setTimeout(()=>toast.classList.remove('show'),2600);
+}
+function showNotice(message){
+  $('dialogMessage').textContent=message;
+  if(!dialog.open)dialog.showModal();
+}
+$('dialogClose').onclick=$('dialogOk').onclick=()=>dialog.close();
+function now(){return new Date().toLocaleString('zh-CN',{hour12:false}).replaceAll('/','-');}
+function remarkFor(panel){
+  const value=$(panel+'Remark').value;
+  if(value.length>200){showNotice('备注最多输入200字');return null;}
+  return value.trim();
+}
+function add(type,target,content,remark){
+  logs.unshift({time:now(),type,user:'管理员账号',target,content,remark});
+  render();
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+  const k=$('logKeyword').value.trim().toLowerCase(),type=$('logType').value;
+  const result=logs.filter(x=>(!type||x.type===type)&&(!k||Object.values(x).join(' ').toLowerCase().includes(k)));
+  $('logBody').innerHTML=result.length?result.map((x,i)=>`<tr><td>${i+1}</td><td><span class="tag ${icons[x.type]||'bind'}">${x.type}</span></td><td title="${escapeHtml(x.content)}">${escapeHtml(x.content)}</td><td>${escapeHtml(x.user)}</td><td>${escapeHtml(x.target)}</td><td>${x.time}</td><td title="${escapeHtml(x.remark)}">${escapeHtml(x.remark)||'—'}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">暂无符合条件的操作日志</td></tr>';
+}
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.setAttribute('role','tab');
+  tab.setAttribute('aria-selected',tab.classList.contains('active'));
+  tab.onclick=()=>{
+    document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected','true');
+    $(tab.dataset.panel).classList.add('active');
+  };
+});
+$('bindBtn').onclick=()=>{
+  const sn=$('bindSn').value.trim(),account=resolveAccount($('bindAccount').value.trim()),remark=remarkFor('bind');
+  if(remark===null)return;
+  if(!sn||!account)return notify('请填写设备 SN 和换绑账号');
+  if(!deviceStore[sn])return notify('未查询到该设备 SN');
+  const before=deviceStore[sn].account;
+  deviceStore[sn].account=account;
+  add('设备换绑',sn,before?`SN${sn}从账号${before}换绑到账号${account}`:`SN${sn}从未绑定状态换绑到账号${account}`,remark);
+  notify('设备换绑成功');
+};
+$('contactBtn').onclick=()=>{
+  const account=resolveAccount($('contactAccount').value.trim()),value=$('contactValue').value.trim(),password=$('contactPassword').value,remark=remarkFor('contact');
+  if(remark===null)return;
+  if(!account||!value)return notify('请填写账号与手机号 / 邮箱');
+  const ownerKey=value.includes('@')?value.toLowerCase():value;
+  if(owners[ownerKey]&&owners[ownerKey]!==account)return showNotice('该手机号/邮箱已被其他账号绑定');
+  owners[ownerKey]=account;
+  if(password)initialPasswords[account]=password;
+  add('关联手机号/邮箱',account,`已关联${value}`,remark);
+  $('contactPassword').value='';
+  notify('关联成功');
+};
+$('groupBtn').onclick=()=>{
+  const sn=$('groupSn').value.trim(),item=deviceStore[sn],remark=remarkFor('group');
+  if(remark===null)return;
+  if(!sn)return notify('请输入设备 SN');
+  if(!item)return notify('未查询到该设备 SN');
+  if(!item.group)return showNotice('无设备组');
+  const old=item.group;
+  item.group='';
+  add('删除设备组',sn,`已从设备组“${old}”删除`,remark);
+  notify('原设备组已删除');
+};
+$('p2pBtn').onclick=()=>{
+  const sn=$('p2pSn').value.trim(),iotVideo=$('p2pIotVideo').value,remark=remarkFor('p2p');
+  if(remark===null)return;
+  if(!sn)return notify('请输入设备 SN');
+  if(iotVideo!=='0'&&iotVideo!=='1')return notify('请选择 IotVideo');
+  p2pSettings[sn]=iotVideo;
+  add('P2P',sn,`设备 SN${sn} 的 IotVideo 修改为 ${iotVideoLabels[iotVideo]}`,remark);
+  notify('P2P 修改成功');
+};
+document.querySelectorAll('[data-remark]').forEach(input=>{
+  input.oninput=()=>{
+    if(input.value.length>200)input.value=input.value.slice(0,200);
+    $(input.id.replace('Remark','Count')).textContent=input.value.length+'/200';
+  };
+});
+document.querySelectorAll('.clear-form').forEach(button=>button.onclick=()=>{
+  button.closest('.panel').querySelectorAll('input,textarea').forEach(input=>{
+    input.value='';
+    if(input.hasAttribute('data-remark'))input.oninput();
+  });
+});
+$('filterLog').onclick=render;
+$('logKeyword').onkeydown=e=>{if(e.key==='Enter')render();};
+render();
+})();
+</script></body></html>
