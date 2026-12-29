@@ -581,6 +581,7 @@ aside{position:sticky;top:0;align-self:flex-start;height:calc(100vh - 54px);over
 #caPanel{max-width:850px;padding:28px 32px}
 #caPanel h2{margin:0 0 24px;font-size:18px}
 #caPanel .form-row{grid-template-columns:110px minmax(0,1fr);margin-bottom:20px}
+#caPanel input[readonly]{background:#f5f7fa;color:#586a80}
 .ca-inline{display:flex;gap:12px;align-items:center}
 .ca-inline .control{min-width:0}
 .ca-inline .link{flex:none;font-size:14px}
@@ -598,19 +599,39 @@ aside{position:sticky;top:0;align-self:flex-start;height:calc(100vh - 54px);over
 #caFields{overflow-wrap:anywhere}
 #caFields .control{min-width:0}
 #caDialog:has(.ca-category-names){width:min(676px,94vw)}
-.ca-category-names,.ca-extra-names{display:grid;gap:12px;min-width:0}
+.ca-category-names{display:grid;gap:12px;min-width:0}
 .ca-name-row{display:grid;grid-template-columns:78px minmax(0,1fr);background:#f5f7fa;border:1px solid #d9e0e8;border-radius:4px;overflow:hidden}
 .ca-name-row>span{align-self:center;text-align:center;color:#526478;font-weight:600;font-size:14px}
 .ca-name-row .control{min-height:38px;border:0;border-left:1px solid #d9e0e8;border-radius:0}
 .ca-name-row:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #318fea22}
+.ca-name-row:has(input[aria-invalid=true]){border-color:#e54d42;box-shadow:none}
+.ca-name-row:has(input:required)>span::after,#caTranslationRows label:has(input:required)>span::after{content:" *";color:#d64e4e}
 .ca-name-row input:focus-visible{outline:0}
 .ca-translation-actions{display:flex;gap:10px;flex-wrap:wrap}
 .ca-translation-actions .btn{flex:1 1 190px;min-height:40px;padding:7px 6px;border-radius:2px;color:var(--blue);background:#f5f7fa;font-weight:600;font-size:14px}
-.ca-translation-actions .btn:hover,.ca-translation-actions [aria-expanded],.ca-category-names[aria-busy=true] .btn{border-color:var(--blue);background:#f1f7ff}
+.ca-translation-actions .btn:hover,.ca-category-names[aria-busy=true] .btn{border-color:var(--blue);background:#f1f7ff}
 .ca-category-names .control:disabled{color:#a6afbd;background:#f5f7fa;cursor:wait}
 #caForm .btn:disabled{opacity:.55;cursor:wait}
 .ca-translation-result{font-size:13px;color:#65778b}
 .ca-translation-result:empty{display:none}
+#caTranslationDialog{width:min(864px,94vw);max-height:90dvh;background:#f4f6f8;overflow:hidden}
+#caTranslationForm{display:flex;flex-direction:column;max-height:90dvh}
+#caTranslationForm .dialog-head{background:#fff;padding:13px 24px}
+#caTranslationForm h2{font-size:16px}
+#caTranslationForm .dialog-body{display:flex;flex-direction:column;min-height:0;padding:22px 24px 0;gap:20px}
+#caTranslationSearch{flex:none;font-size:14px}
+#caTranslationRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px 22px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aeb9c9 transparent;height:450px;padding:3px}
+#caTranslationRows label{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;font-size:14px;color:#526478;font-weight:600}
+#caTranslationRows input{min-width:0;min-height:36px;font-weight:400}
+#caTranslationRows input[aria-invalid=true]{border-color:#e54d42;outline:none}
+#caTranslationError{margin:0}
+#caTranslationRows:not(:has(label:not([hidden])))::after{content:"暂无匹配语言";grid-column:1/-1;text-align:center;color:var(--muted);padding:18px 0}
+#caTranslationForm .dialog-actions{padding:25px 24px 18px}
+@media(max-width:690px){
+  #caTranslationRows{grid-template-columns:minmax(0,1fr)}
+  #caTranslationForm .dialog-body{padding:14px 14px 0;gap:12px}
+  #caTranslationForm .dialog-actions{padding:14px 16px}
+}
 #faqEditor .page-heading{gap:16px}
 #faqSubmit{margin-left:auto;border-radius:22px;min-width:110px;font-weight:600;letter-spacing:.25em;padding-inline:24px 20px}
 .faq-card{padding:clamp(22px,2.2vw,42px);overflow:visible}
@@ -619,16 +640,33 @@ aside{position:sticky;top:0;align-self:flex-start;height:calc(100vh - 54px);over
 #faqMeta .form-row{grid-template-columns:auto minmax(0,1fr);gap:10px;margin-bottom:12px}
 #faqMeta .form-row label{min-width:77px}
 #faqTitles{min-width:0}
-#faqTitles .faq-title-extra{display:flex;gap:10px;align-items:center}
-#faqTitles .ca-name-row{grid-template-columns:clamp(94px,9vw,180px) minmax(0,1fr);flex:1;min-width:0}
+#faqTitles .ca-name-row{grid-template-columns:clamp(94px,9vw,180px) minmax(0,1fr);min-width:0}
 #faqTitles .ca-name-row span{text-align:left;padding-left:18px;font-size:15px}
-#faqTitles .link{font-size:22px;color:#74849a;padding:0 4px}
 #faqTabs{display:flex;flex-wrap:wrap;gap:5px 0;margin:0 0 28px 1px}
 #faqTabs .btn{margin-left:-1px;padding:7px 18px;min-width:70px;border-radius:0;font-size:14px;color:var(--text)}
-#faqTabs .btn:first-child{border-radius:6px 0 0 6px}
-#faqTabs .btn:last-child{border-radius:0 6px 6px 0;min-width:56px;font-size:20px;padding:3px 15px;color:#95a5bb}
+#faqTabs>.btn:first-child{border-radius:6px 0 0 6px}
+#faqTabs>.btn:last-child{border-radius:0 6px 6px 0;min-width:56px;font-size:20px;padding:3px 15px;color:#95a5bb}
+#faqTabs .faq-locale{display:flex;position:relative}
+#faqTabs .faq-locale .btn{padding-right:36px}
+#faqTabs .faq-remove{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;border-radius:50%;padding:0;background:transparent;color:#526478;font:17px/1 Arial,sans-serif}
+#faqTabs .faq-remove:hover{background:#eaf4ff;color:var(--blue)}
+#faqTabs [aria-pressed=true]+.faq-remove{color:#fff}
+#faqTabs [aria-pressed=true]+.faq-remove:hover{background:#ffffff38}
 #faqTabs .btn:hover{color:var(--blue)}
 #faqTabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff!important;position:relative}
+#faqTabs [aria-pressed=true] .required{color:inherit}
+#faqTabs [aria-expanded=true]{border-color:var(--blue);color:var(--blue);background:#f1f7ff}
+#faqLanguagePicker{position:fixed;inset:auto;margin:0;width:min(294px,calc(100vw - 16px));padding:20px 14px 14px;overflow:visible;border:1px solid var(--line);border-radius:5px;color:var(--text);background:white;box-shadow:0 3px 16px #21374f26}
+#faqLanguagePicker::before{content:"";position:absolute;top:-6px;left:var(--tip);width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:white;border:solid var(--line);border-width:1px 0 0 1px}
+#faqLanguagePicker.above::before{top:auto;bottom:-6px;transform:translateX(-50%) rotate(225deg)}
+#faqLanguagePicker::after{content:"";position:absolute;right:31px;top:39px;width:8px;height:8px;border:solid #8694a4;border-width:1px 1px 0 0;transform:rotate(-45deg);pointer-events:none}
+#faqLanguageSearch{height:40px;padding-right:38px}
+#faqLanguageSearch:focus{outline:0;border-color:var(--blue)}
+#faqLanguageList{max-height:var(--list-height,300px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c6cfdb transparent;margin-top:10px;border:1px solid #e2e8f0;border-radius:4px;padding:5px 0}
+#faqLanguageList button{border:0;background:white;width:100%;display:block;padding:8px 20px;line-height:22px;color:#526478;text-align:left}
+#faqLanguageList button:is(:hover,:focus-visible,[aria-selected=true]):enabled{background:#f3f6fa;color:var(--blue)}
+#faqLanguageList button:disabled{color:#b5bfcc;cursor:not-allowed}
+#faqLanguageList:empty::after{content:"暂无匹配语言";display:block;padding:12px;color:var(--muted);text-align:center}
 .faq-upload{display:flex;gap:12px;align-items:center;margin-bottom:6px}
 #faqUpload{display:flex;align-items:center;gap:6px;min-height:30px;padding:4px 14px;font-size:13px;font-weight:600;flex:none}
 #faqUpload svg,#faqToolbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -991,6 +1029,10 @@ body:has(.faq-expanded){overflow:hidden}
         </div>
         <h2>内容</h2>
         <div id="faqTabs" role="group" aria-label="内容语言"></div>
+        <div id="faqLanguagePicker" popover="auto">
+          <input id="faqLanguageSearch" class="control" type="text" placeholder="请输入语言" aria-label="搜索内容语言" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="faqLanguageList" autocomplete="off" spellcheck="false" autofocus>
+          <div id="faqLanguageList" role="listbox" aria-label="内容语言选项"></div>
+        </div>
         <div class="faq-upload">
           <input type="file" id="faqFile" accept="image/jpeg,image/png,image/webp" hidden>
           <button class="btn primary" type="button" id="faqUpload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a5 5 0 0 1 .7-9.8A7 7 0 0 1 19 9a4 4 0 0 1 0 8M12 21V10m-4 4 4-4 4 4"/></svg>上传图片</button>
@@ -1256,6 +1298,23 @@ body:has(.faq-expanded){overflow:hidden}
     </div>
   </form>
 </dialog>
+<dialog id="caTranslationDialog" aria-labelledby="caTranslationTitle">
+  <form id="caTranslationForm" autocomplete="off">
+    <div class="dialog-head">
+      <h2 id="caTranslationTitle">翻译结果</h2>
+      <button type="button" class="dialog-close" aria-label="关闭" data-dismiss>×</button>
+    </div>
+    <div class="dialog-body">
+      <input class="control" id="caTranslationSearch" type="search" placeholder="请输入语言名称" aria-label="搜索语言名称" autofocus>
+      <div id="caTranslationRows"></div>
+      <div id="caTranslationError" class="ca-error" role="alert"></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-dismiss>取消</button>
+      <button type="submit" class="btn primary">确定</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="mailStatusDialog" aria-labelledby="mailStatusTitle" aria-describedby="mailStatusMessage mailStatusEffect">
   <div class="dialog-head">
     <h2 id="mailStatusTitle"></h2>
@@ -1399,6 +1458,20 @@ body:has(.faq-expanded){overflow:hidden}
   <label class="full">档位名称<input class="control" id="pmTierName" maxlength="50" required></label><label>权益类型<select class="control" id="pmTierKind"><option value="minutes">分钟型</option><option value="period">有效期不限时</option></select></label><label>分钟数<input class="control" id="pmTierMinutes" type="number" min="1" max="1000000"></label><label>有效天数<input class="control" id="pmTierDays" type="number" min="1" max="3650" required></label><label>折扣（10为原价）<input class="control" id="pmTierDiscount" type="number" min="0.01" max="10" step="0.01" required></label>
   <label>安卓价格 CNY<input class="control" id="pmTierAndroidCNY" type="number" min="0.01" step="0.01"></label><label>安卓价格 USD<input class="control" id="pmTierAndroidUSD" type="number" min="0.01" step="0.01"></label><label>iOS价格 CNY<input class="control" id="pmTierIOSCNY" type="number" min="0.01" step="0.01"></label><label>iOS价格 USD<input class="control" id="pmTierIOSUSD" type="number" min="0.01" step="0.01"></label>
   <label>售卖状态<select class="control" id="pmTierEnabled"><option value="true">上架</option><option value="false">下架</option></select></label><label>推荐档位<select class="control" id="pmTierFeatured"><option value="false">否</option><option value="true">是</option></select></label></div><label class="pm-check" id="pmUnlimitedReview" hidden><input type="checkbox" id="pmTierReviewed">已完成不限时套餐成本评估</label><p class="pm-fixed" id="pmTierCost"></p><p class="pm-dialog-error" id="pmTierError" role="alert"></p></div><div class="dialog-actions"><button class="btn" type="button" id="pmCancelTier">取消</button><button class="btn primary" type="submit">保存档位</button></div></form></dialog>
+<template id="caCancellationDefault">
+<h2>注销账号</h2>
+<p>此操作将永久删除您的个人账号及其关联的所有数据。如果您已绑定设备或订阅付费服务，注销账号后，所有设备记录和付费服务记录也将被永久删除。数据一经删除，无法恢复。</p>
+<p>请输入账号和密码，点击“下一步”。</p>
+
+<h2>邮箱验证</h2>
+<p>确认邮件已发送至您的账号所绑定的邮箱。请查看邮件，输入验证码并点击“确认”。</p>
+
+<h2>注销成功</h2>
+<p>您的账号数据已永久删除。感谢您使用 Im Cam，期待与您再次相见。</p>
+
+<h2>注销失败</h2>
+<p>您的账号下仍有尚未删除的设备。请先删除这些设备，再注销账号。</p>
+</template>
 <template id="caAgreementDefault">
 <h2>一、总则</h2>
 <p>1.欢迎使用FELIVIA应用程序（以下称“产品”）。</p>
@@ -2750,13 +2823,14 @@ const customization = (() => {
     // 正文按模板共用，标题由各 APP 单独维护，预览和导出只生成一个主标题。
     const defaultBodies = {
       agreement:$('caAgreementDefault').innerHTML.trim(),
-      privacy:$('caPrivacyDefault').innerHTML.trim()
+      privacy:$('caPrivacyDefault').innerHTML.trim(),
+      cancellation:$('caCancellationDefault').innerHTML.trim()
     };
     function defaultTemplates(updated) {
       return {
         agreement:{title:docNames.agreement, updated},
         privacy:{title:docNames.privacy, updated},
-        cancellation:{title:'账号注销说明', body:'注销 {AppName} 账号前，请确认已备份需要保留的数据。\n\n一、注销条件\n请在此填写账号注销条件。\n\n二、注销流程\n请在此填写申请入口、操作步骤及处理时限。\n\n三、注销影响\n请在此说明注销后的数据处理方式。', updated}
+        cancellation:{title:'账号注销说明', updated}
       };
     }
     const stamp = () => '20' + formatTime();
@@ -2767,30 +2841,67 @@ const customization = (() => {
     const statuses = ['未解决', '已反馈', '已解决'];
     const issues = ['其他', '其他使用问题', '翻译问题', '账号问题', '设备连接', '版本升级'];
     const categoryLanguages = {
-      中文:'zh',英语:'en',繁体中文:'zh-Hant',日语:'ja',韩语:'ko',法语:'fr',德语:'de',
-      西班牙语:'es',葡萄牙语:'pt',俄语:'ru',阿拉伯语:'ar',泰语:'th',越南语:'vi'
+      中文:'zh',英语:'en',日语:'ja',韩语:'ko',葡萄牙语:'pt',德语:'de',土耳其语:'tr',荷兰语:'nl',
+      西班牙语:'es',俄语:'ru',繁体中文:'zh-Hant',泰语:'th',越南语:'vi',阿拉伯语:'ar',法语:'fr',意大利语:'it',印尼语:'id'
     };
-    // 内置常用分类词条，顺序与平台语言选项对应。
+    // 分类和常见问题使用独立的语言顺序，保留原有的存储键。
+    const helpLanguages = Object.keys(categoryLanguages);
+    const helpLanguageLabel = lang => lang==='俄语' ? '俄罗斯语' : lang;
+    // 按语言代码取词，不依赖界面显示顺序。
     const categoryTerms = [
-      ['账号与登录','Account and login','帳號與登入','アカウントとログイン','계정 및 로그인','Compte et connexion','Konto und Anmeldung','Cuenta e inicio de sesión','Conta e login','Аккаунт и вход','الحساب وتسجيل الدخول','บัญชีและการเข้าสู่ระบบ','Tài khoản và đăng nhập'],
-      ['设备连接','Device connection','裝置連線','デバイス接続','기기 연결','Connexion de l’appareil','Geräteverbindung','Conexión del dispositivo','Conexão do dispositivo','Подключение устройства','اتصال الجهاز','การเชื่อมต่ออุปกรณ์','Kết nối thiết bị'],
-      ['翻译功能','Translation features','翻譯功能','翻訳機能','번역 기능','Fonctions de traduction','Übersetzungsfunktionen','Funciones de traducción','Recursos de tradução','Функции перевода','ميزات الترجمة','ฟังก์ชันการแปล','Tính năng dịch'],
-      ['常见问题','Frequently asked questions','常見問題','よくある質問','자주 묻는 질문','Questions fréquentes','Häufig gestellte Fragen','Preguntas frecuentes','Perguntas frequentes','Часто задаваемые вопросы','الأسئلة الشائعة','คำถามที่พบบ่อย','Câu hỏi thường gặp'],
-      ['账号问题','Account issues','帳號問題','アカウントの問題','계정 문제','Problèmes de compte','Kontoprobleme','Problemas de cuenta','Problemas de conta','Проблемы с аккаунтом','مشاكل الحساب','ปัญหาบัญชี','Sự cố tài khoản'],
-      ['网络连接','Network connection','網路連線','ネットワーク接続','네트워크 연결','Connexion réseau','Netzwerkverbindung','Conexión de red','Conexão de rede','Сетевое подключение','اتصال الشبكة','การเชื่อมต่อเครือข่าย','Kết nối mạng'],
-      ['蓝牙连接','Bluetooth connection','藍牙連線','Bluetooth 接続','블루투스 연결','Connexion Bluetooth','Bluetooth-Verbindung','Conexión Bluetooth','Conexão Bluetooth','Подключение Bluetooth','اتصال البلوتوث','การเชื่อมต่อบลูทูธ','Kết nối Bluetooth'],
-      ['版本升级','Version upgrade','版本升級','バージョンアップ','버전 업그레이드','Mise à niveau','Versionsupgrade','Actualización de versión','Atualização de versão','Обновление версии','ترقية الإصدار','การอัปเกรดเวอร์ชัน','Nâng cấp phiên bản'],
-      ['其他','Other','其他','その他','기타','Autres','Sonstiges','Otros','Outros','Другое','أخرى','อื่น ๆ','Khác'],
-      ['你好','Hello','你好','こんにちは','안녕하세요','Bonjour','Hallo','Hola','Olá','Здравствуйте','مرحبًا','สวัสดี','Xin chào'],
-      ['忘记登录密码怎么办？','What if I forgot my password?','忘記登入密碼怎麼辦？','パスワードを忘れた場合は？','비밀번호를 잊어버렸어요.','Que faire si j’ai oublié mon mot de passe ?','Was tun, wenn ich mein Passwort vergessen habe?','¿Qué hago si olvidé mi contraseña?','Esqueci a senha. O que faço?','Что делать, если я забыл пароль?','ماذا أفعل إذا نسيت كلمة المرور؟','ลืมรหัสผ่านต้องทำอย่างไร','Tôi quên mật khẩu, phải làm sao?'],
-      ['如何连接翻译机？','How do I connect the translator?','如何連接翻譯機？','翻訳機を接続するには？','번역기를 어떻게 연결하나요?','Comment connecter le traducteur ?','Wie verbinde ich das Übersetzungsgerät?','¿Cómo conecto el traductor?','Como conecto o tradutor?','Как подключить переводчик?','كيف أوصل جهاز الترجمة؟','เชื่อมต่อเครื่องแปลภาษาอย่างไร','Làm cách nào để kết nối máy dịch?'],
-      ['如何切换翻译语言？','How do I change the translation language?','如何切換翻譯語言？','翻訳言語を切り替えるには？','번역 언어를 어떻게 바꾸나요?','Comment changer de langue de traduction ?','Wie ändere ich die Übersetzungssprache?','¿Cómo cambio el idioma de traducción?','Como altero o idioma da tradução?','Как сменить язык перевода?','كيف أغيّر لغة الترجمة؟','เปลี่ยนภาษาที่แปลอย่างไร','Làm cách nào để đổi ngôn ngữ dịch?'],
-      ['使用帮助','Help','使用說明','ヘルプ','도움말','Aide','Hilfe','Ayuda','Ajuda','Помощь','المساعدة','ความช่วยเหลือ','Trợ giúp'],
-      ['设备管理','Device management','裝置管理','デバイス管理','기기 관리','Gestion des appareils','Geräteverwaltung','Gestión de dispositivos','Gestão de dispositivos','Управление устройствами','إدارة الأجهزة','การจัดการอุปกรณ์','Quản lý thiết bị']
+      {zh:'账号与登录', en:'Account and login', 'zh-Hant':'帳號與登入', ja:'アカウントとログイン', ko:'계정 및 로그인',
+       fr:'Compte et connexion', de:'Konto und Anmeldung', es:'Cuenta e inicio de sesión', pt:'Conta e login', ru:'Аккаунт и вход',
+       ar:'الحساب وتسجيل الدخول', th:'บัญชีและการเข้าสู่ระบบ', vi:'Tài khoản và đăng nhập', tr:'Hesap ve giriş', nl:'Account en inloggen', it:'Account e accesso', id:'Akun dan login'},
+      {zh:'设备连接', en:'Device connection', 'zh-Hant':'裝置連線', ja:'デバイス接続', ko:'기기 연결',
+       fr:'Connexion de l’appareil', de:'Geräteverbindung', es:'Conexión del dispositivo', pt:'Conexão do dispositivo', ru:'Подключение устройства',
+       ar:'اتصال الجهاز', th:'การเชื่อมต่ออุปกรณ์', vi:'Kết nối thiết bị', tr:'Cihaz bağlantısı', nl:'Apparaatverbinding', it:'Connessione del dispositivo', id:'Koneksi perangkat'},
+      {zh:'翻译功能', en:'Translation features', 'zh-Hant':'翻譯功能', ja:'翻訳機能', ko:'번역 기능',
+       fr:'Fonctions de traduction', de:'Übersetzungsfunktionen', es:'Funciones de traducción', pt:'Recursos de tradução', ru:'Функции перевода',
+       ar:'ميزات الترجمة', th:'ฟังก์ชันการแปล', vi:'Tính năng dịch', tr:'Çeviri özellikleri', nl:'Vertaalfuncties', it:'Funzioni di traduzione', id:'Fitur terjemahan'},
+      {zh:'常见问题', en:'Frequently asked questions', 'zh-Hant':'常見問題', ja:'よくある質問', ko:'자주 묻는 질문',
+       fr:'Questions fréquentes', de:'Häufig gestellte Fragen', es:'Preguntas frecuentes', pt:'Perguntas frequentes', ru:'Часто задаваемые вопросы',
+       ar:'الأسئلة الشائعة', th:'คำถามที่พบบ่อย', vi:'Câu hỏi thường gặp', tr:'Sıkça sorulan sorular', nl:'Veelgestelde vragen', it:'Domande frequenti', id:'Pertanyaan yang sering diajukan'},
+      {zh:'账号问题', en:'Account issues', 'zh-Hant':'帳號問題', ja:'アカウントの問題', ko:'계정 문제',
+       fr:'Problèmes de compte', de:'Kontoprobleme', es:'Problemas de cuenta', pt:'Problemas de conta', ru:'Проблемы с аккаунтом',
+       ar:'مشاكل الحساب', th:'ปัญหาบัญชี', vi:'Sự cố tài khoản', tr:'Hesap sorunları', nl:'Accountproblemen', it:'Problemi con l’account', id:'Masalah akun'},
+      {zh:'网络连接', en:'Network connection', 'zh-Hant':'網路連線', ja:'ネットワーク接続', ko:'네트워크 연결',
+       fr:'Connexion réseau', de:'Netzwerkverbindung', es:'Conexión de red', pt:'Conexão de rede', ru:'Сетевое подключение',
+       ar:'اتصال الشبكة', th:'การเชื่อมต่อเครือข่าย', vi:'Kết nối mạng', tr:'Ağ bağlantısı', nl:'Netwerkverbinding', it:'Connessione di rete', id:'Koneksi jaringan'},
+      {zh:'蓝牙连接', en:'Bluetooth connection', 'zh-Hant':'藍牙連線', ja:'Bluetooth 接続', ko:'블루투스 연결',
+       fr:'Connexion Bluetooth', de:'Bluetooth-Verbindung', es:'Conexión Bluetooth', pt:'Conexão Bluetooth', ru:'Подключение Bluetooth',
+       ar:'اتصال البلوتوث', th:'การเชื่อมต่อบลูทูธ', vi:'Kết nối Bluetooth', tr:'Bluetooth bağlantısı', nl:'Bluetooth-verbinding', it:'Connessione Bluetooth', id:'Koneksi Bluetooth'},
+      {zh:'版本升级', en:'Version upgrade', 'zh-Hant':'版本升級', ja:'バージョンアップ', ko:'버전 업그레이드',
+       fr:'Mise à niveau', de:'Versionsupgrade', es:'Actualización de versión', pt:'Atualização de versão', ru:'Обновление версии',
+       ar:'ترقية الإصدار', th:'การอัปเกรดเวอร์ชัน', vi:'Nâng cấp phiên bản', tr:'Sürüm yükseltme', nl:'Versie-upgrade', it:'Aggiornamento della versione', id:'Pembaruan versi'},
+      {zh:'其他', en:'Other', 'zh-Hant':'其他', ja:'その他', ko:'기타',
+       fr:'Autres', de:'Sonstiges', es:'Otros', pt:'Outros', ru:'Другое',
+       ar:'أخرى', th:'อื่น ๆ', vi:'Khác', tr:'Diğer', nl:'Overig', it:'Altro', id:'Lainnya'},
+      {zh:'你好', en:'Hello', 'zh-Hant':'你好', ja:'こんにちは', ko:'안녕하세요',
+       fr:'Bonjour', de:'Hallo', es:'Hola', pt:'Olá', ru:'Здравствуйте',
+       ar:'مرحبًا', th:'สวัสดี', vi:'Xin chào', tr:'Merhaba', nl:'Hallo', it:'Ciao', id:'Halo'},
+      {zh:'忘记登录密码怎么办？', en:'What if I forgot my password?', 'zh-Hant':'忘記登入密碼怎麼辦？', ja:'パスワードを忘れた場合は？', ko:'비밀번호를 잊어버렸어요.',
+       fr:'Que faire si j’ai oublié mon mot de passe ?', de:'Was tun, wenn ich mein Passwort vergessen habe?', es:'¿Qué hago si olvidé mi contraseña?', pt:'Esqueci a senha. O que faço?', ru:'Что делать, если я забыл пароль?',
+       ar:'ماذا أفعل إذا نسيت كلمة المرور؟', th:'ลืมรหัสผ่านต้องทำอย่างไร', vi:'Tôi quên mật khẩu, phải làm sao?', tr:'Şifremi unuttum, ne yapmalıyım?', nl:'Wat moet ik doen als ik mijn wachtwoord ben vergeten?', it:'Cosa devo fare se ho dimenticato la password?', id:'Apa yang harus saya lakukan jika lupa kata sandi?'},
+      {zh:'如何连接翻译机？', en:'How do I connect the translator?', 'zh-Hant':'如何連接翻譯機？', ja:'翻訳機を接続するには？', ko:'번역기를 어떻게 연결하나요?',
+       fr:'Comment connecter le traducteur ?', de:'Wie verbinde ich das Übersetzungsgerät?', es:'¿Cómo conecto el traductor?', pt:'Como conecto o tradutor?', ru:'Как подключить переводчик?',
+       ar:'كيف أوصل جهاز الترجمة؟', th:'เชื่อมต่อเครื่องแปลภาษาอย่างไร', vi:'Làm cách nào để kết nối máy dịch?', tr:'Çeviri cihazını nasıl bağlarım?', nl:'Hoe verbind ik het vertaalapparaat?', it:'Come collego il traduttore?', id:'Bagaimana cara menghubungkan perangkat penerjemah?'},
+      {zh:'如何切换翻译语言？', en:'How do I change the translation language?', 'zh-Hant':'如何切換翻譯語言？', ja:'翻訳言語を切り替えるには？', ko:'번역 언어를 어떻게 바꾸나요?',
+       fr:'Comment changer de langue de traduction ?', de:'Wie ändere ich die Übersetzungssprache?', es:'¿Cómo cambio el idioma de traducción?', pt:'Como altero o idioma da tradução?', ru:'Как сменить язык перевода?',
+       ar:'كيف أغيّر لغة الترجمة؟', th:'เปลี่ยนภาษาที่แปลอย่างไร', vi:'Làm cách nào để đổi ngôn ngữ dịch?', tr:'Çeviri dilini nasıl değiştiririm?', nl:'Hoe wijzig ik de vertaaltaal?', it:'Come cambio la lingua di traduzione?', id:'Bagaimana cara mengganti bahasa terjemahan?'},
+      {zh:'使用帮助', en:'Help', 'zh-Hant':'使用說明', ja:'ヘルプ', ko:'도움말',
+       fr:'Aide', de:'Hilfe', es:'Ayuda', pt:'Ajuda', ru:'Помощь',
+       ar:'المساعدة', th:'ความช่วยเหลือ', vi:'Trợ giúp', tr:'Kullanım yardımı', nl:'Hulp bij het gebruik', it:'Guida all’uso', id:'Panduan penggunaan'},
+      {zh:'设备管理', en:'Device management', 'zh-Hant':'裝置管理', ja:'デバイス管理', ko:'기기 관리',
+       fr:'Gestion des appareils', de:'Geräteverwaltung', es:'Gestión de dispositivos', pt:'Gestão de dispositivos', ru:'Управление устройствами',
+       ar:'إدارة الأجهزة', th:'การจัดการอุปกรณ์', vi:'Quản lý thiết bị', tr:'Cihaz yönetimi', nl:'Apparaatbeheer', it:'Gestione dispositivi', id:'Manajemen perangkat'}
     ];
+    function generateVkey() {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      return Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
+    }
     function blankApp(id, partnerId, name, updated) {
       return {
-        id, owner:partnerId, name, updated, bundle_id:[], vid:'', vkey:'',
+        id, owner:partnerId, name, updated, bundle_id:[], vid:'',
         ios_team_id:'', android_sha256:'', harmony_sha256:'',
         templates:defaultTemplates(updated),
         categories:[], faqs:[], versions:[], banners:[]
@@ -2808,7 +2919,7 @@ const customization = (() => {
         app.bundle_id = ['com.example.' + id + '.android', 'com.example.' + id + '.ios'];
         app.vid = '1000' + (i+1);
         app.vkey = 'demo_' + id + '_vkey';
-        app.categories = categoryTerms.slice(0,3).map(([name,en],n) =>
+        app.categories = categoryTerms.slice(0,3).map(({zh:name,en},n) =>
           ({id:'c'+n,name,names:{中文:name,英语:en}}));
         app.faqs = [
           ['忘记登录密码怎么办？','在登录页点击「忘记密码」，输入注册邮箱，按提示完成验证后设置新密码。'],
@@ -2864,6 +2975,7 @@ const customization = (() => {
     try { state = JSON.parse(localStorage.getItem(storage)); } catch {}
     if (!Array.isArray(state?.apps) || !Array.isArray(state?.feedback)) state = examples();
     // 仅迁移未改动的旧版占位模板，已编辑的纯文本按原样保留。
+    const oldCancellationBody = '注销 {AppName} 账号前，请确认已备份需要保留的数据。\n\n一、注销条件\n请在此填写账号注销条件。\n\n二、注销流程\n请在此填写申请入口、操作步骤及处理时限。\n\n三、注销影响\n请在此说明注销后的数据处理方式。';
     const oldPolicyBody = '欢迎使用 {AppName}。\n\n一、信息收集与使用\n请在此说明应用收集的信息、用途及所需权限。\n\n二、用户权利\n请在此说明用户如何访问、更正及删除个人信息。\n\n三、联系我们\n请填写联系邮箱。';
     for (const item of state.apps) {
       // 已有 APP 各自继承一份原伙伴邮件配置，后续按 APP 单独保存。
@@ -2876,6 +2988,10 @@ const customization = (() => {
       }
       item.banners = item.banners.map(b=>b.assets ? b : bannerDraft(b));
       item.templates = {...defaultTemplates(item.updated),...item.templates};
+      const cancellation = item.templates.cancellation;
+      if (!cancellation.html && cancellation.title==='账号注销说明' && cancellation.body===oldCancellationBody) {
+        delete cancellation.body;
+      }
       const doc = item.templates.privacy;
       if ((doc.title===docNames.privacy && doc.body===oldPolicyBody) ||
           (doc.title==='FELIVIA 隐私政策' && (!doc.body || doc.body===defaultBodies.privacy))) {
@@ -3092,7 +3208,7 @@ const customization = (() => {
         }
         const params = readParams();
         if (!params) return false;
-        state.apps.unshift({...blankApp(uid(),partner.value,name,stamp()),...params,mail:{}});
+        state.apps.unshift({...blankApp(uid(),partner.value,name,stamp()),...params,vkey:generateVkey(),mail:{}});
         appFilter = {partner:'',text:''};
         $('caFilter').reset();
         page = 1;
@@ -3104,8 +3220,8 @@ const customization = (() => {
       const readParams = buildParams(fields,null,fieldError);
       nameInput.focus();
     };
-    // 允许先建 APP，参数可稍后配置。JSON 导出使用表单当前的原始字符串，保留前导零。
-    function buildParams(container, source, showError, requireCore = false) {
+    // 新增和配置共用必填规则。JSON 导出使用表单当前的原始字符串，保留前导零。
+    function buildParams(container, source, showError) {
       const bundles = el('div','ca-bundles');
       const add = actionButton('＋ 添加 bundle_id','',()=>addBundle('').focus());
       bundles.append(add);
@@ -3122,18 +3238,21 @@ const customization = (() => {
         return id;
       }
       (source?.bundle_id.length ? source.bundle_id : ['']).forEach(addBundle);
-      field('bundle_id',bundles,requireCore,container);
-      const vid = field('vid',input(source?.vid,'请输入 vid'),requireCore,container);
-      const secret = input(source?.vkey,'请输入 vkey','password');
-      secret.autocomplete = 'new-password';
-      const reveal = actionButton('显示','',()=>{
-        const hide = secret.type==='text';
-        secret.type = hide?'password':'text';
-        reveal.textContent = hide?'显示':'隐藏';
-      });
-      const line = el('div','ca-inline');
-      line.append(secret,reveal);
-      field('vkey',line,requireCore,container);
+      field('bundle_id',bundles,true,container);
+      const vid = field('vid',input(source?.vid,'请输入 vid'),true,container);
+      if (source) {
+        const secret = input(source.vkey,'','password');
+        secret.readOnly = true;
+        secret.autocomplete = 'off';
+        const reveal = actionButton('显示','',()=>{
+          const hide = secret.type==='text';
+          secret.type = hide?'password':'text';
+          reveal.textContent = hide?'显示':'隐藏';
+        });
+        const line = el('div','ca-inline');
+        line.append(secret,reveal);
+        field('vkey',line,false,container);
+      }
       const team = field('iOS Team ID',input(source?.ios_team_id,'选填，10 位，如 Abc1234567'),false,container);
       const android = field('安卓SHA256',area(source?.android_sha256 ?? '',1,'选填，多个值用英文逗号分隔'),false,container);
       const harmony = field('鸿蒙SHA256',area(source?.harmony_sha256 ?? '',1,'选填，请输入鸿蒙 SHA256'),false,container);
@@ -3143,7 +3262,7 @@ const customization = (() => {
       }
       return () => {
         const ids = [...bundles.querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);
-        if (requireCore && !ids.length) {
+        if (!ids.length) {
           bundles.querySelector('input').focus();
           showError('请至少填写一个 bundle_id');
           return null;
@@ -3152,10 +3271,9 @@ const customization = (() => {
           showError('bundle_id 不能重复');
           return null;
         }
-        if (requireCore && (!vid.value.trim() || !secret.value.trim())) {
-          const missing = vid.value.trim() ? secret : vid;
-          missing.focus();
-          showError(missing.placeholder);
+        if (!vid.value.trim()) {
+          vid.focus();
+          showError(vid.placeholder);
           return null;
         }
         const teamId = team.value.trim();
@@ -3172,7 +3290,7 @@ const customization = (() => {
         }
         showError('');
         return {
-          bundle_id:ids, vid:vid.value.trim(), vkey:secret.value.trim(),
+          bundle_id:ids, vid:vid.value.trim(),
           ios_team_id:teamId, android_sha256:fingerprints.join(','), harmony_sha256:harmony.value.trim()
         };
       };
@@ -3186,12 +3304,12 @@ const customization = (() => {
       config.autocomplete = 'off';
       config.noValidate = true;
       config.append(el('h2','','APP参数配置'));
-      const read = buildParams(config,app,msg=>{ error.textContent=msg; },true);
+      const read = buildParams(config,app,msg=>{ error.textContent=msg; });
       const buttons = el('div','ca-actions');
       const submit = el('button','btn primary','保存配置');
       buttons.append(submit,button('导出参数',()=>{
         const params = read();
-        if (params) download(app.name+'-APP参数.json',JSON.stringify(params,null,2),'application/json');
+        if (params) download(app.name+'-APP参数.json',JSON.stringify({...params,vkey:app.vkey},null,2),'application/json');
       },'ca-export'));
       config.onsubmit = e => {
         e.preventDefault();
@@ -3354,10 +3472,10 @@ const customization = (() => {
       return choices(options,value,'问题分类');
     }
     async function translateLabel(value,from,to,signal) {
-      const term = categoryTerms.find(row=>row[languages.indexOf(from)]?.toLowerCase()===value.toLowerCase());
-      if (term) return term[languages.indexOf(to)];
-      if (!window.Translator) return '';
       const pair = {sourceLanguage:categoryLanguages[from],targetLanguage:categoryLanguages[to]};
+      const term = categoryTerms.find(row=>row[pair.sourceLanguage]?.toLowerCase()===value.toLowerCase());
+      if (term) return term[pair.targetLanguage];
+      if (!window.Translator) return '';
       let translator;
       try {
         if (await Translator.availability(pair)!=='available' || signal.aborted) return '';
@@ -3369,23 +3487,80 @@ const customization = (() => {
         translator?.destroy();
       }
     }
+    const translationDialog = $('caTranslationDialog');
+    function requireChineseCategory(node,error,reveal) {
+      node.required = true;
+      node.pattern = '.*\\S.*';
+      node.setAttribute('aria-describedby',error.id);
+      node.oninvalid = e=>{
+        e.preventDefault();
+        reveal?.();
+        node.setAttribute('aria-invalid','true');
+        error.textContent = '中文分类名称不能为空';
+        node.focus();
+      };
+      node.oninput = ()=>{
+        if (!node.value.trim()) return;
+        node.removeAttribute('aria-invalid');
+        error.textContent = '';
+      };
+    }
+    function editTranslations(label,inputs,confirm) {
+      const rows = $('caTranslationRows'), search = $('caTranslationSearch');
+      $('caTranslationTitle').textContent = label==='标题'?'问题标题':label;
+      search.value = '';
+      $('caTranslationError').textContent = '';
+      rows.replaceChildren();
+      // 使用独立草稿，筛选只隐藏不匹配的行，确定后才回填主表单。
+      const drafts = new Map();
+      for (const [lang,source] of inputs) {
+        const name = helpLanguageLabel(lang);
+        const row = el('label'), draft = input(source.value);
+        draft.lang = source.lang;
+        draft.dir = 'auto';
+        draft.setAttribute('aria-label',name+label);
+        if (source.required) requireChineseCategory(draft,$('caTranslationError'),()=>{
+          search.value = '';
+          search.oninput();
+        });
+        row.append(el('span','',name),draft);
+        rows.append(row);
+        drafts.set(lang,draft);
+      }
+      search.oninput = ()=>{
+        const query = search.value.trim().toLowerCase();
+        for (const [lang,draft] of drafts) {
+          draft.parentElement.hidden = ![lang,helpLanguageLabel(lang),draft.lang.toLowerCase()].some(name=>name.includes(query));
+        }
+        rows.scrollTop = 0;
+      };
+      search.onkeydown = e=>{ if (e.key==='Enter' && !e.isComposing) e.preventDefault(); };
+      $('caTranslationForm').onsubmit = e=>{
+        e.preventDefault();
+        confirm(drafts);
+        translationDialog.close();
+      };
+      translationDialog.showModal();
+      rows.scrollTop = 0;
+    }
     function translatedFields({label,names,autoLanguages,onBusy,clearError}) {
       const group = el('div','ca-category-names');
-      const controls = el('div','ca-translation-actions'), extra = el('div','ca-extra-names');
+      const controls = el('div','ca-translation-actions');
       const result = el('div','ca-translation-result');
       result.setAttribute('role','status');
-      extra.id = 'translations-'+uid();
-      extra.hidden = true;
       const inputs = new Map();
-      for (const language of languages) {
-        const row = el('label','ca-name-row');
+      for (const language of helpLanguages) {
+        const name = helpLanguageLabel(language);
         const node = input(names[language] || '');
         node.lang = categoryLanguages[language];
         node.dir = 'auto';
-        node.setAttribute('aria-label',language+label);
-        row.append(el('span','',language),node);
-        (baseLanguages.includes(language)?group:extra).append(row);
+        node.setAttribute('aria-label',name+label);
         inputs.set(language,node);
+        // 其他语言只在翻译结果弹窗中编辑，不随回答语言增减。
+        if (!baseLanguages.includes(language)) continue;
+        const row = el('label','ca-name-row');
+        row.append(el('span','',name),node);
+        group.append(row);
       }
       const readNames = () => Object.fromEntries([...inputs].map(([lang,node])=>[lang,node.value.trim()]).filter(([,value])=>value));
       const automatic = new Set(autoLanguages);
@@ -3398,13 +3573,24 @@ const customization = (() => {
           job = null;
           renderControls();
         } else if (hasResults) {
-          extra.hidden = !extra.hidden;
-          renderControls();
+          editTranslations(label,inputs,drafts=>{
+            for (const [lang,draft] of drafts) {
+              const source = inputs.get(lang);
+              if (source.value===draft.value) continue;
+              source.value = draft.value;
+              source.removeAttribute('aria-invalid');
+              automatic.delete(lang);
+            }
+            result.textContent = '';
+            clearError();
+            complete = Object.keys(readNames()).length===inputs.size;
+            renderControls();
+          });
         } else startTranslation();
       });
       const retry = button('重新翻译',startTranslation);
       controls.append(main,retry);
-      group.append(controls,result,extra);
+      group.append(controls,result);
       function renderControls() {
         const busy = Boolean(job);
         group.setAttribute('aria-busy',String(busy));
@@ -3412,16 +3598,18 @@ const customization = (() => {
         onBusy(busy);
         retry.hidden = busy || !hasResults;
         if (busy || !hasResults) {
-          main.removeAttribute('aria-expanded');
+          main.removeAttribute('aria-haspopup');
           main.removeAttribute('aria-controls');
           main.textContent = busy ? '正在翻译中...点击取消翻译' : '一键翻译其他语言';
         } else {
-          main.setAttribute('aria-expanded',String(!extra.hidden));
-          main.setAttribute('aria-controls',extra.id);
-          main.textContent = !extra.hidden ? '收起翻译结果' : complete ? '翻译完成-点击查看翻译结果' : '点击查看翻译结果';
+          main.setAttribute('aria-haspopup','dialog');
+          main.setAttribute('aria-controls',translationDialog.id);
+          main.textContent = complete ? '翻译完成-点击查看翻译结果' : '点击查看翻译结果';
         }
       }
       async function startTranslation() {
+        const chinese = inputs.get('中文');
+        if (chinese.required && !chinese.reportValidity()) return;
         const filled = Object.entries(readNames());
         if (!filled.length) {
           inputs.get('中文').focus();
@@ -3433,7 +3621,6 @@ const customization = (() => {
         job = task;
         result.textContent = '';
         clearError();
-        extra.hidden = true;
         renderControls();
         // 先汇总译文，取消或关闭弹窗时不回填任何部分结果。
         const pending = [...inputs].filter(([lang,node])=>lang!==from && (!node.value.trim() || automatic.has(lang)));
@@ -3466,28 +3653,20 @@ const customization = (() => {
         renderControls();
       };
       renderControls();
-      return {
-        group,inputs,readNames,automatic,
-        cancel:()=>job?.abort(),
-        reveal(lang) {
-          if (baseLanguages.includes(lang)) return;
-          hasResults = true;
-          extra.hidden = false;
-          renderControls();
-        }
-      };
+      return {group,inputs,readNames,automatic,cancel:()=>job?.abort()};
     }
     function categoryFields(record) {
       const {group,inputs,readNames,automatic,cancel} = translatedFields({
         label:'分类名称',names:record?.names || {中文:record?.name || ''},autoLanguages:record?.autoLanguages,
-        onBusy:busy=>{ $('caSubmit').disabled = busy; },clearError:()=>fieldError('')
+        onBusy:busy=>{ $('caSubmit').disabled = busy; },
+        clearError:()=>{ if (!inputs.get('中文').hasAttribute('aria-invalid')) fieldError(''); }
       });
       dialog.addEventListener('close',cancel,{once:true});
       field('分类名称',group);
-      inputs.get('中文').required = false;
+      requireChineseCategory(inputs.get('中文'),$('caError'));
       return () => {
         const names = readNames();
-        return {name:Object.values(names)[0],names,autoLanguages:[...automatic]};
+        return {name:names.中文,names,autoLanguages:[...automatic]};
       };
     }
     function toggleControl(checked) {
@@ -3684,7 +3863,7 @@ const customization = (() => {
       }
       buttons.push(actionButton('删除','delete',()=>{
         if (tab==='categories' && app.faqs.some(f=>f.category===item.id)) {
-          return toast('该分类下仍有常见问题，请先移至其他分类或删除问题');
+          return toast('该分类下有常见问题，不可删除。');
         }
         const label = collectionLabels[tab];
         const name = item.name || item.question;
@@ -4065,7 +4244,8 @@ const customization = (() => {
         const article = el('div','faq-content');
         article.append(cleanFragment(draft.body.innerHTML,faqTags));
         article.onclick = e=>{if(e.target.closest('a')) e.preventDefault();};
-        fields.append(el('h3','',draft.title.value),article);
+        if (draft.title.value.trim()) fields.append(el('h3','',draft.title.value));
+        fields.append(article);
       }
       const firstRow = el('div'), secondRow = el('div');
       toolbar.append(firstRow,secondRow);
@@ -4133,7 +4313,99 @@ const customization = (() => {
       };
       return update;
     }
-    let cancelFaqTranslation;
+    function setupFaqLanguagePicker(plus,drafts,choose) {
+      const picker = $('faqLanguagePicker'), search = $('faqLanguageSearch'), list = $('faqLanguageList');
+      plus.setAttribute('popovertarget',picker.id);
+      plus.setAttribute('aria-controls',picker.id);
+      plus.setAttribute('aria-expanded','false');
+      let enabled = [], current = -1;
+      function position() {
+        const rect = plus.getBoundingClientRect();
+        const width = document.documentElement.clientWidth;
+        const below = innerHeight-rect.bottom, above = rect.top;
+        if (rect.bottom<0 || rect.top>innerHeight) return picker.hidePopover();
+        const up = below<300 && above>below;
+        const cardLeft = plus.closest('.faq-card').getBoundingClientRect().left;
+        const left = Math.max(8,Math.min(width-8-picker.offsetWidth,Math.max(cardLeft,rect.right-picker.offsetWidth)));
+        picker.classList.toggle('above',up);
+        picker.style.left = left+'px';
+        picker.style.setProperty('--tip',(rect.left+rect.width/2-left)+'px');
+        picker.style.setProperty('--list-height',Math.max(80,Math.min(300,(up?above:below)-110))+'px');
+        picker.style.top = up?'auto':(rect.bottom+14)+'px';
+        picker.style.bottom = up?(innerHeight-rect.top+14)+'px':'auto';
+      }
+      function highlight(index) {
+        enabled[current]?.setAttribute('aria-selected','false');
+        current = index;
+        const option = enabled[index];
+        if (!option) return search.removeAttribute('aria-activedescendant');
+        option.setAttribute('aria-selected','true');
+        search.setAttribute('aria-activedescendant',option.id);
+      }
+      function filter() {
+        const query = search.value.trim().toLowerCase();
+        list.replaceChildren();
+        enabled = [];
+        current = -1;
+        for (const lang of helpLanguages) {
+          const name = helpLanguageLabel(lang), code = categoryLanguages[lang];
+          if (![name,lang,code.toLowerCase()].some(text=>text.includes(query))) continue;
+          const option = el('button','',name);
+          option.type = 'button';
+          option.tabIndex = -1;
+          option.id = 'faq-lang-'+code;
+          option.setAttribute('role','option');
+          option.setAttribute('aria-selected','false');
+          option.disabled = drafts.has(lang);
+          if (!option.disabled) {
+            const index = enabled.push(option)-1;
+            option.onpointermove = ()=>highlight(index);
+            option.onclick = ()=>{
+              picker.hidePopover();
+              choose(lang);
+            };
+          }
+          list.append(option);
+        }
+        list.scrollTop = 0;
+        highlight(query && enabled.length ? 0 : -1);
+      }
+      search.oninput = filter;
+      search.onkeydown = e=>{
+        if (e.isComposing) return;
+        if (e.key==='Enter') {
+          e.preventDefault();
+          enabled[current]?.click();
+        } else if (e.key==='ArrowDown' || e.key==='ArrowUp') {
+          e.preventDefault();
+          if (!enabled.length) return;
+          highlight(e.key==='ArrowDown' ? (current+1)%enabled.length : current<=0?enabled.length-1:current-1);
+          enabled[current].scrollIntoView({block:'nearest'});
+        } else if (e.key==='Tab') picker.hidePopover();
+      };
+      function reset() {
+        window.removeEventListener('resize',position);
+        window.removeEventListener('scroll',position);
+        plus.setAttribute('aria-expanded','false');
+      }
+      picker.onbeforetoggle = e=>{
+        if (e.newState==='closed') return reset();
+        plus.setAttribute('aria-expanded','true');
+        search.value = '';
+        filter();
+        requestAnimationFrame(()=>{ if (picker.matches(':popover-open')) position(); });
+        window.addEventListener('resize',position);
+        window.addEventListener('scroll',position);
+      };
+      return ()=>{
+        reset();
+        picker.onbeforetoggle = null;
+        picker.hidePopover();
+        list.replaceChildren();
+        search.oninput = search.onkeydown = null;
+      };
+    }
+    let closeFaqEditor;
     function editFaq(id) {
       const list = appUrl(app,'faqs');
       const record = app.faqs.find(item=>encodeURIComponent(item.id)===id);
@@ -4149,13 +4421,14 @@ const customization = (() => {
       submit.disabled = upload.disabled = false;
       file.value = error.textContent = '';
       const cat = field('问题分类',categorySelect(record?.category || category,false),true,meta);
-      const plus = button('＋',chooseLanguage);
+      const plus = el('button','btn','＋');
+      plus.type = 'button';
       plus.setAttribute('aria-label','添加内容语言');
       tabs.append(plus);
       let translating = false;
       function updateSubmit() {
         submit.disabled = translating || upload.disabled;
-        plus.disabled = translating || drafts.size===languages.length;
+        plus.disabled = translating || drafts.size===helpLanguages.length;
       }
       const previousTitles = record?.translations
         ? Object.fromEntries(Object.entries(record.translations).map(([lang,data])=>[lang,data.title]))
@@ -4165,21 +4438,12 @@ const customization = (() => {
         onBusy:busy=>{translating=busy;updateSubmit();},clearError:()=>{error.textContent='';}
       });
       titles.append(titleFields.group);
-      cancelFaqTranslation = titleFields.cancel;
-      function chooseLanguage() {
-        popup('添加语言','确定',()=>{
-          addLocale(pick.value);
-          selectLocale(pick.value);
-          dialog.close();
-          if (active.title.value.trim()) active.body.focus();
-          else {
-            titleFields.reveal(pick.value);
-            active.title.focus();
-          }
-        });
-        const pick = field('语言',choices(languages.filter(lang=>!drafts.has(lang)),'','语言'));
-        pick.focus();
-      }
+      const closePicker = setupFaqLanguagePicker(plus,drafts,lang=>{
+        addLocale(lang);
+        selectLocale(lang);
+        active.body.focus({preventScroll:true});
+      });
+      closeFaqEditor = ()=>{ titleFields.cancel(); closePicker(); };
       function selectLocale(lang) {
         active = drafts.get(lang);
         for (const draft of drafts.values()) {
@@ -4191,12 +4455,20 @@ const customization = (() => {
       }
       function addLocale(lang,data) {
         const title = titleFields.inputs.get(lang);
-        const tab = button(lang,()=>selectLocale(lang));
-        tabs.insertBefore(tab,plus);
+        const name = helpLanguageLabel(lang);
+        const required = baseLanguages.includes(lang);
+        const tab = button(name,()=>selectLocale(lang));
+        if (required) {
+          const mark = el('span','required','*');
+          mark.setAttribute('aria-hidden','true');
+          tab.prepend(mark);
+          tabs.insertBefore(tab,plus);
+        }
         const body = el('div','faq-content');
         body.contentEditable = 'true';
         body.setAttribute('role','textbox');
-        body.setAttribute('aria-label',lang+'内容');
+        body.setAttribute('aria-label',name+'内容');
+        body.setAttribute('aria-required',String(required));
         body.setAttribute('aria-multiline','true');
         body.lang = categoryLanguages[lang];
         body.dir = 'auto';
@@ -4205,26 +4477,27 @@ const customization = (() => {
           body.textContent = record.answer;
         }
         bodies.append(body);
-        drafts.set(lang,{lang,title,body,tab});
+        drafts.set(lang,{lang,title,body,tab,required});
         updateSubmit();
-        if (!baseLanguages.includes(lang)) {
-          const label = title.parentElement, row = el('div','faq-title-extra');
-          label.replaceWith(row);
-          const remove = actionButton('×','',()=>{
-            row.replaceWith(label);
-            title.value = '';
-            title.dispatchEvent(new Event('input',{bubbles:true}));
-            tab.remove();
+        if (!required) {
+          const item = el('span','faq-locale');
+          const remove = el('button','faq-remove','×');
+          remove.type = 'button';
+          remove.title = '删除'+name+'回答';
+          remove.setAttribute('aria-label',remove.title);
+          remove.onclick = ()=>{
+            item.remove();
             body.remove();
             drafts.delete(lang);
             updateSubmit();
             if (active.lang===lang) selectLocale('中文');
-          });
-          remove.setAttribute('aria-label','移除'+lang);
-          row.append(label,remove);
+            active.tab.focus({preventScroll:true});
+          };
+          item.append(tab,remove);
+          tabs.insertBefore(item,plus);
         }
       }
-      for (const lang of languages) {
+      for (const lang of helpLanguages) {
         const saved = record?.translations?.[lang];
         if (saved?.html || baseLanguages.includes(lang)) addLocale(lang,saved);
       }
@@ -4233,33 +4506,29 @@ const customization = (() => {
       editor.onsubmit = e=>{
         e.preventDefault();
         if (submit.disabled) return;
-        // 标题可独立翻译，只有已填写正文的语言才构成完整问答。
+        // 中英文需有完整问答，其他语言的标题和回答可独立保存。
         const translations = Object.fromEntries(Object.entries(titleFields.readNames())
           .map(([lang,title])=>[lang,{title,html:''}]));
         let first;
         for (const draft of drafts.values()) {
           const title = draft.title.value.trim(), block = el('div');
           block.append(cleanFragment(draft.body.innerHTML,faqTags));
-          const summary = block.textContent.trim() || (block.querySelector('img') ? '[图片]' : '');
-          if (!summary) continue;
-          if (!title) {
+          const summary = block.textContent.replace(/[\u200B\uFEFF]/g,'').trim() || (block.querySelector('img') ? '[图片]' : '');
+          if (!summary) {
+            if (!draft.required) continue;
             selectLocale(draft.lang);
-            titleFields.reveal(draft.lang);
-            draft.title.focus();
-            error.textContent = '请填写'+draft.lang+'标题';
+            draft.body.focus();
+            error.textContent = (draft.lang==='英语' ? '英文' : draft.lang)+'回答不能为空';
             return;
           }
-          translations[draft.lang].html = block.innerHTML;
-          first ||= {question:title,answer:summary};
-        }
-        if (!first) {
-          if (active.title.value.trim()) active.body.focus();
-          else {
-            titleFields.reveal(active.lang);
-            active.title.focus();
+          if (draft.required && !title) {
+            selectLocale(draft.lang);
+            draft.title.focus();
+            error.textContent = '请填写'+helpLanguageLabel(draft.lang)+'标题';
+            return;
           }
-          error.textContent = '请填写问题标题和内容';
-          return;
+          translations[draft.lang] = {title,html:block.innerHTML};
+          first ||= {question:title,answer:summary};
         }
         const entry = {id:record?.id || uid(),...first,translations,autoTitleLanguages:[...titleFields.automatic],
           category:cat.value};
@@ -4290,11 +4559,6 @@ const customization = (() => {
       const items = app.categories;
       popup(record?'编辑分类':'新增分类','保存',()=>{
         const data = read();
-        if (!data.name) {
-          fields.querySelector('input').focus();
-          fieldError('请至少填写一种语言的分类名称');
-          return false;
-        }
         if (items.some(x=>x!==record && x.name===data.name)) {
           fieldError('该分类名称已存在');
           return false;
@@ -4400,8 +4664,9 @@ const customization = (() => {
     };
 
     return route=>{
-      cancelFaqTranslation?.();
-      cancelFaqTranslation = null;
+      if (translationDialog.open) translationDialog.close();
+      closeFaqEditor?.();
+      closeFaqEditor = null;
       if (dialog.open) dialog.close();
       if ($('notesDialog').open) $('notesDialog').close();
       $('faqComposer').classList.remove('faq-expanded');
